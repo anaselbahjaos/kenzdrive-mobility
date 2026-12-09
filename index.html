@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KENZDRIVE® | Studio Mobilité &amp; Location de Voitures Maroc</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="kdHeader"></div>
+
+  <main>
+    <!-- 1. BRIGHT STUDIO SPLIT HERO + INTERACTIVE 3-MODEL SWITCHER + SEARCH RIBBON -->
+    <section class="kd-hero-studio">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="badge rounded-pill px-3 py-2 mb-3 kd-hero-anim" style="background:rgba(217,78,40,0.12); color:#d94e28;" data-kd18n="hero_badge"></span>
+            <h1 class="kd-hero-title font-display mb-3 kd-hero-anim" data-kd18n="hero_h1"></h1>
+            <p class="text-muted-kd mb-4 kd-hero-anim" data-kd18n="hero_sub"></p>
+            <div class="d-flex flex-wrap gap-2 kd-hero-anim" id="heroModelSwitches"></div>
+          </div>
+
+          <div class="col-lg-7 kd-hero-anim">
+            <div class="kd-stage-box">
+              <img id="heroStageImg" src="images/hero-kenzdrive.jpg" alt="KenzDrive" onerror="kdImgFallback(this, 'images/hero-kenzdrive.jpg')" />
+              <div class="hero-telemetry-pill">
+                <div>
+                  <div class="fw-bold" id="heroStageName">Range Rover Evoque</div>
+                  <div class="xsmall opacity-75" id="heroStageSpecs">Marrakech • Diesel • Automatique</div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <strong class="font-mono fs-5 text-accent" id="heroStagePrice" dir="ltr">1 350 DH / jour</strong>
+                  <a href="voiture.html?id=6" id="heroStageLink" class="btn btn-accent btn-sm px-3 py-2" data-kd18n="cta_book"></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTEGRATED SEARCH RIBBON -->
+        <div class="kd-search-ribbon kd-hero-anim">
+          <form id="heroQuickSearchForm" class="row g-2 align-items-end">
+            <div class="col-md-3">
+              <label class="xsmall fw-bold text-uppercase text-muted-kd" data-kd18n="search_city"></label>
+              <select id="hsCity" class="form-select">
+                <option value="all" data-kd18n="opt_all_cities"></option>
+                <option value="Casablanca">Casablanca (CMN)</option>
+                <option value="Marrakech">Marrakech (RAK)</option>
+                <option value="Rabat">Rabat Agdal</option>
+                <option value="Tanger">Tanger (TNG)</option>
+                <option value="Agadir">Agadir (AGA)</option>
+                <option value="Fès">Fès (FEZ)</option>
+              </select>
+            </div>
+            <div class="col-6 col-md-2">
+              <label class="xsmall fw-bold text-uppercase text-muted-kd" data-kd18n="search_start"></label>
+              <input type="date" id="hsStart" class="form-control" />
+            </div>
+            <div class="col-6 col-md-2">
+              <label class="xsmall fw-bold text-uppercase text-muted-kd" data-kd18n="search_end"></label>
+              <input type="date" id="hsEnd" class="form-control" />
+            </div>
+            <div class="col-md-3">
+              <label class="xsmall fw-bold text-uppercase text-muted-kd" data-kd18n="search_cat"></label>
+              <select id="hsCat" class="form-select">
+                <option value="all" data-kd18n="opt_all_cats"></option>
+                <option value="eco" data-kd18n="opt_eco"></option>
+                <option value="suv" data-kd18n="opt_suv"></option>
+                <option value="luxe" data-kd18n="opt_luxe"></option>
+                <option value="ev" data-kd18n="opt_ev"></option>
+                <option value="van" data-kd18n="opt_van"></option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-accent w-100 py-2" data-kd18n="search_btn"></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXPANDING HORIZONTAL CATEGORY ACCORDION -->
+    <section class="py-4">
+      <div class="container">
+        <div class="mb-3">
+          <span class="xsmall text-uppercase fw-bold text-accent" data-kd18n="sec_cat_tag"></span>
+          <h2 class="h3 fw-bold mb-0" data-kd18n="sec_cat_h"></h2>
+        </div>
+        <div id="homeCatAccordion" class="cat-accordion-strip"></div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED FLEET (6 CARS) -->
+    <section class="kd-section">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="xsmall text-uppercase fw-bold text-accent" data-kd18n="sec_fleet_tag"></span>
+            <h2 class="display-6 fw-bold mb-0" data-kd18n="sec_fleet_h"></h2>
+          </div>
+          <a href="flotte.html" class="btn btn-ink px-4 py-2" data-kd18n="sec_fleet_btn"></a>
+        </div>
+        <div class="row g-4 kd-reveal-group" id="homeFleetGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. MOROCCO HUBS BANNER -->
+    <section class="py-5" style="background:#121417; color:#fff;">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <span class="xsmall text-uppercase fw-bold text-accent" data-kd18n="sec_map_tag"></span>
+            <h2 class="fw-bold display-6 mt-1 mb-2" data-kd18n="sec_map_h"></h2>
+            <p class="small opacity-75 mb-0" data-kd18n="sec_map_sub"></p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="agences.html" class="btn btn-accent btn-lg px-4 py-3" data-kd18n="sec_map_btn"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GUIDES -->
+    <section class="kd-section">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="xsmall text-uppercase fw-bold text-accent" data-kd18n="sec_art_tag"></span>
+            <h2 class="display-6 fw-bold mb-0" data-kd18n="sec_art_h"></h2>
+          </div>
+          <a href="journal.html" class="btn btn-outline-kd px-4 py-2" data-kd18n="sec_art_btn"></a>
+        </div>
+        <div class="row g-4 kd-reveal-group" id="homeGuidesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="kdFooter"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="data.js"></script>
+  <script src="layout.js"></script>
+  <script src="animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
