@@ -60,7 +60,7 @@
             <div class="col-6 col-lg-4">
               <h6 class="text-white fw-bold small text-uppercase mb-3">Contact 24/7</h6>
               <ul class="list-unstyled small d-grid gap-2">
-                <li><i class="bi bi-whatsapp text-accent me-2"></i><span dir="ltr">+212 6 36 40 98 70</span></li>
+                <li><i class="bi bi-whatsapp text-accent me-2"></i><span dir="ltr">+212 6 22 22 22 22</span></li>
                 <li><i class="bi bi-envelope text-accent me-2"></i>booking@kenzdrive.ma</li>
                 <li><a href="journal.html" data-kd18n="nav_journal"></a></li>
               </ul>
